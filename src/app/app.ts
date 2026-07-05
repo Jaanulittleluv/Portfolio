@@ -4,8 +4,9 @@ import {
   ChangeDetectionStrategy,
   signal,
   Inject,
-  PLATFORM_ID,
+  PLATFORM_ID
 } from "@angular/core";
+import { CommonModule } from "@angular/common";
 import { isPlatformBrowser, NgStyle } from "@angular/common";
 import { MatCardModule } from "@angular/material/card";
 import { MatSnackBar, MatSnackBarModule } from "@angular/material/snack-bar";
@@ -16,6 +17,7 @@ import { ButtonModule } from "primeng/button";
 import { FieldsetModule } from "primeng/fieldset";
 import { AvatarModule } from "primeng/avatar";
 import { PrimeIcons } from "primeng/api";
+import { CarouselModule } from 'primeng/carousel';
 import {
   ReactiveFormsModule,
   FormGroup,
@@ -41,6 +43,7 @@ export interface Tile {
   imports: [
     MatCardModule,
     MatSnackBarModule,
+    CommonModule,
     Menubar,
     CardModule,
     ButtonModule,
@@ -49,6 +52,7 @@ export interface Tile {
     ReactiveFormsModule,
     InputTextModule,
     FloatLabelModule,
+    CarouselModule
   ],
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
@@ -57,6 +61,7 @@ export class App implements OnInit {
   items: MenuItem[] = [];
   contactForm!: FormGroup;
   imageProfile = "assets/j.png";
+  
 
   constructor(
     private snackBar: MatSnackBar,
@@ -98,6 +103,11 @@ export class App implements OnInit {
       email: new FormControl("", [Validators.required, Validators.email]),
       message: new FormControl("", Validators.required),
     });
+    if (this.isBrowser) {
+      setTimeout(() => {
+        this.scrollToSection("aboutme");
+      }, 300);
+    }
   }
 
   scrollToSection(sectionId: string) {
@@ -108,16 +118,147 @@ export class App implements OnInit {
   phoneNumber = signal("+94754019752");
   linkedinUrl = signal("https://www.linkedin.com/in/janani-thavarajah-52987a1b2");
   githubUrl = signal("https://github.com/Jaanulittleluv");
-  cvUrl = signal("https://drive.google.com/file/d/1nH4anfVt5A9vgJylFLxOC80KOxxyV0-G/view?usp=sharing");
-  prj1URL = signal("https://github.com/Jaanulittleluv/HearCall");
-  prj2URL = signal("https://github.com/Jaanulittleluv/FormApp-NodeJS-");
-  prj3URL = signal("https://github.com/Jaanulittleluv/BookRates");
-  prj4URL = signal("https://github.com/Jaanulittleluv/BookApp");
-  prj5URL = signal("https://github.com/Jaanulittleluv/Cypress");
-  prj6URL = signal("https://github.com/Jaanulittleluv/Selenium");
-  prj7URL = signal("https://github.com/Jaanulittleluv/SpringBoot");
-  prj8URL = signal("https://github.com/Jaanulittleluv/sql-employee-data-management");
-  prj9URL = signal("https://github.com/Jaanulittleluv/Bear-Jump");
+  cvUrl = signal("https://drive.google.com/file/d/1y64vhkk4Ny5WtLv2SBH0MgBsfEkDpvKC/view?usp=sharing");
+
+
+  projectsection:{
+    title: string;
+    tech: string;
+    description: string;
+    url: string;
+  }[] = [
+    {
+      title: "HearCall",
+      tech: "TypeScript",
+      description: "HearCall is an Angular application providing real-time, live captioning of spoken audio using the browser's native Web Speech API. Key feature is the ability to download the full transcript as a PDF.",
+      url: "https://github.com/Jaanulittleluv/HearCall"
+    },
+    {
+      title: "FormApp",
+      tech: "JavaScript",
+      description: "This is a simple Form web application that add users, edit users and delete the users (CRUD). This web Application is created using MERN stack (MongoDB, Express.js (implied via Node.js/API), React JS, Node.js) and POSTMAN.",
+      url: "https://github.com/Jaanulittleluv/FormApp-NodeJS-"
+    },
+    {
+      title: "Bookrates",
+      tech: "Python",
+      description: "A simple Python project scrapes a list of top books from Goodreads website and saves them to a text file. It uses Selenium to handle dynamic web content and BeautifulSoup for parsing the HTML.",
+      url: "https://github.com/Jaanulittleluv/BookRates"
+    },
+    {
+      title: "Book App",
+      tech: "Angular",
+      description: "A dynamic and user-centric book search application developed using Angular, TypeScript, and CSS, integrating the Google Books API to seamlessly retrieve and display detailed information based on user queries.",
+      url: "https://github.com/Jaanulittleluv/BookApp"
+    },
+    {
+      title: "Cypress",
+      tech: "Python",
+      description: "A portfolio application tested using Cypress to verify that all URLs and navigation paths function correctly. The tests ensure each page loads successfully, and screenshots are captured to document the test results.",
+      url: "https://github.com/Jaanulittleluv/Cypress"
+    },
+    {
+      title: "Selenium",
+      tech: "Python",
+      description: "A simple Selenium testing project designed to automate and validate key user flows on a sample e-commerce website, including sign-in, login, navigation to the home page, adding products to the cart, and completing a purchase process.",
+      url: "https://github.com/Jaanulittleluv/Selenium"
+    },
+    {
+      title: "Springbooot Project",
+      tech: "Springboot",
+      description: "A Spring Boot project demonstrating core RESTful API operations such as GET, POST, and PUT. Integrated with MySQL for data management and tested using Postman to validate endpoint functionality.",
+      url: "https://github.com/Jaanulittleluv/SpringBoot"
+    },
+    {
+      title: "SQL Data Management",
+      tech: "MySQL",
+      description: "This is a SQL paroject, where web application is required to save its data to the database system. I created this webpage using php with HTML, Bootstrap and SQL.",
+      url: "https://github.com/Jaanulittleluv/sql-employee-data-management"
+    },
+    {
+      title: "Bear Jump",
+      tech: "JavaScript",
+      description: "A mini-game developed using JavaScript, HTML, and CSS, featuring a bear character that jumps over obstacles appearing in its path, showcasing interactive gameplay.",
+      url: "https://github.com/Jaanulittleluv/Bear-Jump"
+    }];
+
+    skillGroups = [
+    { 
+      title: 'FrontEnd Development', 
+      isOpen: false,
+      skills: [
+        { name: 'Angular', icon: 'https://www.svgrepo.com/show/353396/angular-icon.svg' },
+        { name: 'ReactJS', icon: 'https://www.svgrepo.com/show/452092/react.svg' },
+        { name: 'TypeScript', icon: 'https://www.svgrepo.com/show/374144/typescript.svg' },
+        { name: 'JavaScript', icon: 'https://www.svgrepo.com/show/303206/javascript-logo.svg' },
+        { name: 'HTML', icon: 'https://www.svgrepo.com/show/452228/html-5.svg' },
+        { name: 'CSS', icon: 'https://www.svgrepo.com/show/452185/css-3.svg' },
+        { name: 'Bootstrap', icon: 'https://www.svgrepo.com/show/303293/bootstrap-4-logo.svg' },
+        { name: 'Scss', icon: 'https://www.svgrepo.com/show/374068/scss.svg' }
+      ]
+    },
+     { 
+      title: 'BackEnd & API Development', 
+      isOpen: false,
+      skills: [
+        { name: 'Node.js', icon: 'https://www.svgrepo.com/show/452075/node-js.svg' },
+        { name: 'Express.js', icon: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT4T1YOdxe--UDu6VlEaqifJFs_dIXyiJUM0A&s' },
+        { name: 'PHP', icon: 'https://www.svgrepo.com/show/452088/php.svg' },
+        { name: 'Spring Boot', icon: 'https://www.svgrepo.com/show/354380/spring-icon.svg' },
+        { name: 'REST APIs', icon: 'https://www.svgrepo.com/show/354420/swagger.svg' },
+        { name: 'JSON', icon: 'https://uxwing.com/wp-content/themes/uxwing/download/file-and-folder-type/file-json-color-green-icon.png' }
+      ]
+    },
+    { 
+      title: 'QA & Testing Tools', 
+      isOpen: false,
+      skills: [
+        { name: 'Selenium', icon: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS_DarBcrJVsDdTMLc7-eMRqG28YYDDeCvdkw&s' },
+        { name: 'Cypress', icon: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTU-L9SzX9DNWbVPRs2aO6DcgGi2-TOHXNwIA&s' },
+        { name: 'Postman', icon: 'https://www.svgrepo.com/show/354202/postman-icon.svg' },
+        { name: 'Jira', icon: 'https://staging.svgrepo.com/show/353935/jira.svg' }
+      ]
+    },
+    { 
+      title: 'WebScraping & Automation', 
+      isOpen: false,
+      skills: [
+        { name: 'Python', icon: 'https://www.svgrepo.com/show/452091/python.svg' },
+        { name: 'Beautiful Soup', icon: 'https://datascientest.com/en/files/2024/01/beautiful-soup.png' },
+      ]
+    },
+    { 
+      title: 'Databases & Data Management', 
+      isOpen: false,
+      skills: [
+        { name: 'MongoDB', icon: 'https://staging.svgrepo.com/show/331488/mongodb.svg' },
+        { name: 'MySQL', icon: 'https://www.svgrepo.com/show/303251/mysql-logo.svg' },
+      ]
+    },
+     { 
+      title: 'Programming Languages', 
+      isOpen: false,
+      skills: [
+        { name: 'C', icon: 'https://www.svgrepo.com/show/373484/c3.svg' },
+        { name: 'C#', icon: 'https://www.svgrepo.com/show/452184/csharp.svg' },
+        { name: 'C++', icon: 'https://www.svgrepo.com/show/452184/csharp.svg' },
+        { name: 'Java', icon: 'https://www.svgrepo.com/show/303388/java-4-logo.svg' }
+      ]
+    },
+    { 
+      title: 'Development & Design Tools', 
+      isOpen: false,
+      skills: [
+        { name: 'Github', icon: 'https://www.svgrepo.com/show/475654/github-color.svg' },
+        { name: 'Figma', icon: 'https://www.svgrepo.com/show/303210/figma-1-logo.svg' },
+      ]
+    }
+  ];
+
+  toggleGroup(group: any) {
+    group.isOpen = !group.isOpen;
+  }
+
 
   async copyPhoneNumber() {
     try {
@@ -230,4 +371,10 @@ export class App implements OnInit {
   imagepath17 = signal("https://staging.svgrepo.com/show/331488/mongodb.svg");
   imagepath15 = signal("https://www.svgrepo.com/show/303251/mysql-logo.svg");
   imagepath16 = signal("https://www.svgrepo.com/show/303210/figma-1-logo.svg");
+
+  responsiveOptions = [
+    { breakpoint: '1400px', numVisible: 2, numScroll: 1 },
+    { breakpoint: '1024px', numVisible: 1, numScroll: 1 },
+    { breakpoint: '768px', numVisible: 1, numScroll: 1 },
+  ];
 }
