@@ -6,7 +6,7 @@
     <section id="aboutme">
         <mat-card class="maincardsec">
             <mat-card-header class="cardcontainer">
-                <div class="imgsec">
+                <div class="imgsec spec-frame">
                     <img alt="Card" class="profileImg" [src]="imageProfile" />
                 </div>
                 <div class="aboutsec">
@@ -15,6 +15,9 @@
 building responsive, user-friendly, web applications and translating UI/UX concepts into functional, high-quality
 interfaces. Improving development workflows through QA Automation, CI/CD and API testing. Strong problem-solving ability, clear written communication and a passion for creating accessible digital experiences.</mat-card-subtitle>
                     @if (isBrowser) {
+                    <div class="status-badge">
+                        <span class="dot"></span>Open to new opportunities
+                    </div>
                     <div class="contactIcon">
                         <p-button icon="pi pi-phone" (click)="copyPhoneNumber()" />
                         <a pButton [href]="linkedinUrl()" target="_blank" rel="noopener" icon="pi pi-linkedin">
@@ -46,7 +49,7 @@ interfaces. Improving development workflows through QA Automation, CI/CD and API
   >
     <ng-template let-project #item>
       <div class="m-2 flex justify-center">
-        <p-card class="projectBox w-full">
+        <p-card class="projectBox w-full spec-frame">
           <ng-template #title class="header">
             {{ project.title }}
           </ng-template>
@@ -83,7 +86,7 @@ interfaces. Improving development workflows through QA Automation, CI/CD and API
 
     <section id="workexperience" class="content-section">
         <h2 class="header">Work Experience</h2>
-        <div class="card">
+        <div class="card spec-frame">
             <p-fieldset>
                 <ng-template #header>
                     <div class="flex items-center gap-2 px-2">
@@ -101,7 +104,7 @@ interfaces. Improving development workflows through QA Automation, CI/CD and API
                 </ul>
             </p-fieldset>
         </div>
-        <div class="card">
+        <div class="card spec-frame">
             <p-fieldset>
                 <ng-template #header>
                     <div class="flex items-center gap-2 px-2">
@@ -146,7 +149,7 @@ interfaces. Improving development workflows through QA Automation, CI/CD and API
     @if (group.isOpen) {
       <div class="skills-grid">
         @for (skill of group.skills; track skill.name) {
-          <div class="skill-item">
+          <div class="skill-item spec-frame">
             <img [src]="skill.icon" [alt]="skill.name" class="skill-logo">
             <p class="skill-name paragraph">{{ skill.name }}</p>
           </div>
@@ -159,7 +162,7 @@ interfaces. Improving development workflows through QA Automation, CI/CD and API
 
     <section id="contactme" class="content-section">
         <h2 class="header">Contact Me</h2>
-        <p-card class="contactcard">
+        <p-card class="contactcard spec-frame">
             <div class="contact-form-container">
                 <form [formGroup]="contactForm" (ngSubmit)="onSubmit()">
 

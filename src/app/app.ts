@@ -118,7 +118,7 @@ export class App implements OnInit {
   phoneNumber = signal("+94754019752");
   linkedinUrl = signal("https://www.linkedin.com/in/janani-thavarajah-52987a1b2");
   githubUrl = signal("https://github.com/Jaanulittleluv");
-  cvUrl = signal("https://drive.google.com/file/d/1y64vhkk4Ny5WtLv2SBH0MgBsfEkDpvKC/view?usp=sharing");
+  cvUrl = signal("https://drive.google.com/file/d/10i8998oqLNCjRJSSDh6Cg97COdfx4EbW/view?usp=sharing");
 
 
   projectsection:{
@@ -127,6 +127,12 @@ export class App implements OnInit {
     description: string;
     url: string;
   }[] = [
+    {
+      title: "AI Companion App",
+      tech: "JavaScript",
+      description: "AI Companion is a real-time chat app built with Tailwind CSS and Express. Powered by OpenRouter API, it streams responses with Markdown formatting. It uses MongoDB for data storage. Features include one-click copy to clipboard, and to clear chat easily.",
+      url: "https://github.com/Jaanulittleluv/AICompanionApp"
+    },
     {
       title: "HearCall",
       tech: "TypeScript",
