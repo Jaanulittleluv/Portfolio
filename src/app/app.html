@@ -1,213 +1,355 @@
-<p-menubar [model]="items" styleClass="transparent-menubar">
-</p-menubar>
+<p-menubar [model]="items" styleClass="transparent-menubar"></p-menubar>
 
 <div class="main-content-wrapper">
 
-    <section id="aboutme">
-        <mat-card class="maincardsec">
-            <mat-card-header class="cardcontainer">
-                <div class="imgsec spec-frame">
-                    <img alt="Card" class="profileImg" [src]="imageProfile" />
-                </div>
-                <div class="aboutsec">
-                    <mat-card-title class="introheader"> Hello, it's me, Janani Thavaraja</mat-card-title>
-                    <mat-card-subtitle class="paragraph">Motivated Frontend Engineer with hands-on experience with Angular, ReactJS, and TypeScript. Specialized in
-building responsive, user-friendly, web applications and translating UI/UX concepts into functional, high-quality
-interfaces. Improving development workflows through QA Automation, CI/CD and API testing. Strong problem-solving ability, clear written communication and a passion for creating accessible digital experiences.</mat-card-subtitle>
-                    @if (isBrowser) {
-                    <div class="status-badge">
-                        <span class="dot"></span>Open to new opportunities
-                    </div>
-                    <div class="contactIcon">
-                        <p-button icon="pi pi-phone" (click)="copyPhoneNumber()" />
-                        <a pButton [href]="linkedinUrl()" target="_blank" rel="noopener" icon="pi pi-linkedin">
-                        </a>
-                        <a pButton [href]="githubUrl()" target="_blank" rel="noopener" icon="pi pi-github">
-                        </a>
-
-                        <a pButton [href]="cvUrl()" target="_blank" rel="noopener" icon="pi pi-link">
-                        </a>
-                    </div>}
-                </div>
-
-
-            </mat-card-header>
-        </mat-card>
-    </section>
-
-
-
-    <section id="projects" class="content-section">
-        <h2 class="header">Projects</h2>
-        <div class="projectsec">
-            <p-carousel
-    [value]="projectsection"
-    [numVisible]="2"
-    [numScroll]="1"
-    [responsiveOptions]="responsiveOptions"
-    class="project-carousel"
-  >
-    <ng-template let-project #item>
-      <div class="m-2 flex justify-center">
-        <p-card class="projectBox w-full spec-frame">
-          <ng-template #title class="header">
-            {{ project.title }}
-          </ng-template>
-
-          <ng-template #subtitle class="subheader">
-            {{ project.tech }}
-          </ng-template>
-
-          <p class="paragraph">
-            {{ project.description }}
-          </p>
-
-          <ng-template #footer>
-            @if (isBrowser) {
-              <div class="flex gap-4 mt-2">
-                <a
-                  pButton
-                  label="Open"
-                  class="w-full"
-                  styleClass="w-full"
-                  [href]="project.url"
-                  target="_blank"
-                  rel="noopener"
-                ></a>
-              </div>
-            }
-          </ng-template>
-        </p-card>
-      </div>
-    </ng-template>
-  </p-carousel>
+  <!-- ABOUT -->
+  <section id="aboutme">
+    <mat-card class="maincardsec">
+      <mat-card-header class="cardcontainer">
+        <div class="imgsec">
+          <img
+            alt="Portrait of Janani Thavaraja"
+            class="profileImg"
+            [src]="imageProfile"
+          />
         </div>
-    </section>
 
-    <section id="workexperience" class="content-section">
-        <h2 class="header">Work Experience</h2>
-        <div class="card spec-frame">
-            <p-fieldset>
-                <ng-template #header>
-                    <div class="flex items-center gap-2 px-2">
-                        <p-avatar image="https://media.licdn.com/dms/image/v2/D560BAQHditYLU7sHbA/company-logo_200_200/company-logo_200_200/0/1709513997733/fieldex_logo?e=2147483647&v=beta&t=k52sxF4774YRe4dvbeQs3enJ5nbPzUy-o7hpQUuz700" shape="circle" />
-                        <span class="font-bold subheader">Fieldex Sdn Bhd (Singapore). | April 2025 - October 2025</span>
-                    </div>
-                </ng-template>
-                <h2 class="subheader">Junior Software Engineer</h2>
-                <h2 class="subheader">Fieldex System Project</h2>
-                <ul class="m-0" class="paragraph">
-                    <li>Worked on the Fieldex system developing and maintaining front-end features using Angular, SCSS, TypeScript, and JSON, including front-end API handling and business logic implementation.</li>
-                    <li>Performed API testing using Postman and managed defect tracking through JIRA.</li>
-                    <li>Automated smoke and end-to-end tests using Selenium, improving release confidence and reducing manual test workload. Implemented CI/CD pipelines to streamline deployment workflows using Github.</li>
+        <div class="aboutsec">
+          <mat-card-title class="introheader">
+            Hello, it's me, Janani Thavaraja
+          </mat-card-title>
 
-                </ul>
-            </p-fieldset>
+          <mat-card-subtitle class="paragraph">
+            Frontend Developer with hands-on experience building and maintanining responsive web application features using
+Angular, ReactJS, TypeScript, SCSS and Bootstrap. Experienced in building responsive, user friendly interfaces,
+REST API integration, application business logic, structured JSON data and multilingual interface resources.
+Brings additional knowledge of API testing and test automation to support stable, user-friendly frontend application.
+Backed by hands-on experience in software testing and quality assurance, bringing a comprehensive understanding of
+component lifecycles, user workflows and robust code delivery.
+          </mat-card-subtitle>
+
+          @if (isBrowser) {
+            <div class="status-badge">
+              <span class="dot"></span>
+              Open to new opportunities
+            </div>
+
+            <div class="contactIcon">
+              <p-button
+                icon="pi pi-phone"
+                aria-label="Copy phone number"
+                (click)="copyPhoneNumber()"
+              />
+              <a
+                pButton
+                [href]="linkedinUrl()"
+                target="_blank"
+                rel="noopener noreferrer"
+                icon="pi pi-linkedin"
+                aria-label="LinkedIn profile"
+              ></a>
+              <a
+                pButton
+                [href]="githubUrl()"
+                target="_blank"
+                rel="noopener noreferrer"
+                icon="pi pi-github"
+                aria-label="GitHub profile"
+              ></a>
+              <a
+                pButton
+                [href]="cvUrl()"
+                target="_blank"
+                rel="noopener noreferrer"
+                icon="pi pi-file-pdf"
+                aria-label="View CV"
+              ></a>
+            </div>
+          }
         </div>
-        <div class="card spec-frame">
-            <p-fieldset>
-                <ng-template #header>
-                    <div class="flex items-center gap-2 px-2">
-                        <p-avatar image="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQyT_KB8nVnPPloL70zZe66RL8BoJ5yomZxRQ&s" shape="circle" />
-                        <span class="font-bold subheader">Loonslab (pvt) ltd. | February 2024 - August 2024</span>
-                    </div>
-                </ng-template>
-                <h2 class="subheader">Trainee Software Engineer</h2>
-                <h2 class="subheader">Crypto Tracker Web App</h2>
-                <ul class="m-0" class="paragraph">
-                    <li>Designed and prototyped a Crypto Tracker web application to provide 90-92% accurate cryptocurrency trading predictions in Figma, integrating real-time cryptocurrency data and developed a responsive frontend using EJS, HTML, CSS, and
-                        JavaScript to ensure seamless performance and a consistent user experience across all devices. Additionally i optimized the website for SEO ranking to improve visibility and organic traffic.
-                    </li>
-                    <li>Developed robust data solutions with Python, leveraging Selenium for web scraping and Beautiful Soup for precise data extraction, including automation QA for data validation and application testing.</li>
-                    <li>Developed and optimized a Chrome extension with a user-friendly set of features for improving accessibility and providing a seamless user experience for the Crypto Tracker Web App.</li>
+      </mat-card-header>
+    </mat-card>
+  </section>
 
-                </ul>
-                <h2 class="subheader">Daily Diary Web App</h2>
-                <ul class="m-0" class="paragraph">
-                    <li>Developed an easy-to-use Daily Diary web app with ReactJS, Bootstrap, and JavaScript theme customization.and enhanced text formatting features for a personalized writing experience.</li>
-                    <li>Integrated CKEditor for rich-text editing support, providing easier usability and content customization. Supported cross-device compatibility through a responsive layout for seamless user experiences.</li>
-                    <li>Utilized QA automation techniques to continuously test and validate features like rich-text editing, theme application, and cross-device responsiveness.</li>
-                </ul>
-            </p-fieldset>
-        </div>
-    </section>
+  <!-- PROJECTS -->
+  <section id="projects" class="content-section">
+    <h2 class="header">Projects</h2>
 
+    <div class="projectsec">
+      <p-carousel
+        [value]="projectsection"
+        [numVisible]="2"
+        [numScroll]="1"
+        [responsiveOptions]="responsiveOptions"
+        class="project-carousel"
+      >
+        <ng-template let-project #item>
+          <div class="m-2 flex justify-center">
+            <p-card class="projectBox w-full">
+              <ng-template #title>
+                {{ project.title }}
+              </ng-template>
 
-    <div>
-      
+              <ng-template #subtitle>
+                {{ project.tech }}
+              </ng-template>
+
+              <p class="paragraph">
+                {{ project.description }}
+              </p>
+
+              <ng-template #footer>
+                @if (isBrowser) {
+                  <div class="flex gap-4 mt-2">
+                    <a
+                      pButton
+                      label="View Project"
+                      class="w-full"
+                      styleClass="w-full"
+                      [href]="project.url"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    ></a>
+                  </div>
+                }
+              </ng-template>
+            </p-card>
+          </div>
+        </ng-template>
+      </p-carousel>
+    </div>
+  </section>
+
+  <!-- WORK EXPERIENCE -->
+  <section id="workexperience" class="content-section">
+    <h2 class="header">Work Experience</h2>
+
+    <div class="card">
+      <p-fieldset>
+        <ng-template #header>
+          <div class="flex items-center gap-2 px-2">
+            <p-avatar
+              image="https://media.licdn.com/dms/image/v2/D560BAQHditYLU7sHbA/company-logo_200_200/company-logo_200_200/0/1709513997733/fieldex_logo?e=2147483647&v=beta&t=k52sxF4774YRe4dvbeQs3enJ5nbPzUy-o7hpQUuz700"
+              shape="circle"
+            />
+            <span class="font-bold subheader">
+              FieldEx Sdn Bhd (Singapore) | April 2025 – December 2026
+            </span>
+          </div>
+        </ng-template>
+
+        <h2 class="subheader">Junior Software Engineer</h2>
+        <h2 class="subheader">FieldEx System Project</h2>
+        <ul class="paragraph">
+          <li>
+            Developed and maintained frontend features for the FieldEx system
+            using Angular, TypeScript, SCSS, and structured JSON data.
+          </li>
+          <li>
+            Integrated REST APIs and implemented frontend business logic to
+            retrieve, process, and display application data.
+          </li>
+          <li>
+            Maintained JSON translation files and connected them with the
+            system's language settings to support multilingual user interfaces.
+          </li>
+          <li>
+            Worked on responsive and user-friendly interfaces in collaboration
+            with the development team.
+          </li>
+          <li>
+            Used Postman for API validation, Jira for issue tracking, and
+            GitHub-based workflows for collaborative development and delivery.
+          </li>
+        </ul>
+      </p-fieldset>
     </div>
 
+    <div class="card">
+      <p-fieldset>
+        <ng-template #header>
+          <div class="flex items-center gap-2 px-2">
+            <p-avatar
+              image="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQyT_KB8nVnPPloL70zZe66RL8BoJ5yomZxRQ&s"
+              shape="circle"
+            />
+            <span class="font-bold subheader">
+              Loonslab (Pvt) Ltd. | February 2024 – August 2024
+            </span>
+          </div>
+        </ng-template>
 
-    <section id="technicalskills" class="content-section">
-        <h2 class="header">Technical Skills</h2>
-         @for (group of skillGroups; track group.title) {
-  <div class="skill-set">
-    <p-button (click)="toggleGroup(group)" class="skillbtn" size="large">
-      {{ group.title }}
-    </p-button>
+        <h2 class="subheader">Trainee Software Engineer</h2>
+        <h2 class="subheader">Crypto Tracker Web App</h2>
+        <ul class="paragraph">
+          <li>
+            Designed and prototyped a web app using Figma, then built its
+            responsive frontend using EJS, React, and JavaScript.
+          </li>
+          <li>
+            Contributed to SEO improvements and enhanced the application's
+            online visibility.
+          </li>
+          <li>
+            Built a Chrome extension to improve accessibility and user
+            experience for Crypto Tracker users.
+          </li>
+          <li>
+            Integrated APIs and worked with MySQL database functionality.
+          </li>
+          <li>
+            Explored LLM integration and generative AI approaches for data
+            processing and intelligent application development.
+          </li>
+        </ul>
 
-    @if (group.isOpen) {
-      <div class="skills-grid">
-        @for (skill of group.skills; track skill.name) {
-          <div class="skill-item spec-frame">
-            <img [src]="skill.icon" [alt]="skill.name" class="skill-logo">
-            <p class="skill-name paragraph">{{ skill.name }}</p>
+        <h2 class="subheader">Daily Diary Web App</h2>
+        <ul class="paragraph">
+          <li>
+            Developed application features using ReactJS, Bootstrap, and
+            JavaScript. Integrated rich-text editing functionality using
+            CKEditor.
+          </li>
+          <li>
+            Implemented theme customization and supported cross-device
+            functionality. Applied software testing techniques to validate
+            application features.
+          </li>
+        </ul>
+      </p-fieldset>
+    </div>
+  </section>
+
+  <!-- TECHNICAL SKILLS -->
+  <section id="technicalskills" class="content-section">
+    <h2 class="header">Technical Skills</h2>
+
+    @for (group of skillGroups; track group.title) {
+      <div class="skill-set">
+        <p-button
+          (click)="toggleGroup(group)"
+          class="skillbtn"
+          size="large"
+          [label]="group.title"
+          [icon]="group.isOpen ? 'pi pi-chevron-up' : 'pi pi-chevron-down'"
+          iconPos="right"
+          [attr.aria-expanded]="group.isOpen"
+        />
+
+        @if (group.isOpen) {
+          <div class="skills-grid">
+            @for (skill of group.skills; track skill.name) {
+              <div class="skill-item">
+                <img
+                  [src]="skill.icon"
+                  [alt]="skill.name + ' logo'"
+                  class="skill-logo"
+                  loading="lazy"
+                />
+                <p class="skill-name">{{ skill.name }}</p>
+              </div>
+            }
           </div>
         }
       </div>
     }
-  </div>
-}
-    </section>
+  </section>
 
-    <section id="contactme" class="content-section">
-        <h2 class="header">Contact Me</h2>
-        <p-card class="contactcard spec-frame">
-            <div class="contact-form-container">
-                <form [formGroup]="contactForm" (ngSubmit)="onSubmit()">
+  <!-- CONTACT -->
+  <section id="contactme" class="content-section">
+    <h2 class="header">Contact Me</h2>
 
-                    <div class="inputlabel">
-                        <p-floatlabel>
-                            <input id="email-input" type="email" pInputText formControlName="email" class="w-full">
-                            <label for="email-input">Your Email</label>
-                        </p-floatlabel>
-                    </div>
-                    <br>
+    <p-card class="contactcard">
+      <div class="contact-form-container">
+        <form [formGroup]="contactForm" (ngSubmit)="onSubmit()">
+          <div class="inputlabel">
+            <p-floatlabel>
+              <input
+                id="email-input"
+                type="email"
+                pInputText
+                formControlName="email"
+                class="w-full"
+                autocomplete="email"
+              />
+              <label for="email-input">Your Email</label>
+            </p-floatlabel>
+          </div>
 
-                    <div class="inputlabel">
-                        <p-floatlabel>
-                            <textarea id="message-input" pInputTextarea formControlName="message" rows="20" style="resize: none" class="w-full"></textarea>
-                            <label for="message-input">Message</label>
-                        </p-floatlabel>
-                    </div>
+          <div class="inputlabel">
+            <p-floatlabel>
+              <textarea
+                id="message-input"
+                pInputTextarea
+                formControlName="message"
+                rows="7"
+                class="w-full"
+              ></textarea>
+              <label for="message-input">Message</label>
+            </p-floatlabel>
+          </div>
 
-                    <div>
-                        @if (isBrowser) {
-                        <button pButton label="Send Email" type="submit" [disabled]="contactForm.invalid" icon="pi pi-send" class="sendbutton"></button>
-                        }
-                    </div>
-                </form>
-            </div>
-        </p-card>
-    </section>
+          @if (isBrowser) {
+            <button
+              pButton
+              label="Send Message"
+              type="submit"
+              [disabled]="contactForm.invalid"
+              icon="pi pi-send"
+              class="sendbutton"
+            ></button>
+          }
+        </form>
+      </div>
+    </p-card>
+  </section>
 
-    <section id="footer" class="content-section">
-        <div class="footer-wrapper">
-            <div class="footer-links">
-                @if (isBrowser) {
-                <a pButton label="Email" (click)="copyEmailAddress()" icon="pi pi-envelope" styleClass="p-button-text p-button-secondary">
-                </a>
-                <a pButton label="LinkedIn" [href]="linkedinUrl()" target="_blank" rel="noopener" icon="pi pi-linkedin" styleClass="p-button-text p-button-secondary">
-                </a>
-                <a pButton label="GitHub" [href]="githubUrl()" target="_blank" rel="noopener" icon="pi pi-github" styleClass="p-button-text p-button-secondary">
-                </a>
-                <a pButton label="View CV" [href]="cvUrl()" target="_blank" rel="noopener" icon="pi pi-link" styleClass="p-button-text p-button-secondary">
-                </a>
-                }
-            </div>
-            <p class="copyright-text">
-                Designed & Built by Janani Thavaraja. | &copy; 2025
-            </p>
+  <!-- FOOTER -->
+  <section id="footer" class="content-section">
+    <div class="footer-wrapper">
+      @if (isBrowser) {
+        <div class="footer-links">
+          <a
+            pButton
+            label="Email"
+            (click)="copyEmailAddress()"
+            icon="pi pi-envelope"
+            styleClass="p-button-text p-button-secondary"
+          ></a>
+          <a
+            pButton
+            label="LinkedIn"
+            [href]="linkedinUrl()"
+            target="_blank"
+            rel="noopener noreferrer"
+            icon="pi pi-linkedin"
+            styleClass="p-button-text p-button-secondary"
+          ></a>
+          <a
+            pButton
+            label="GitHub"
+            [href]="githubUrl()"
+            target="_blank"
+            rel="noopener noreferrer"
+            icon="pi pi-github"
+            styleClass="p-button-text p-button-secondary"
+          ></a>
+          <a
+            pButton
+            label="View CV"
+            [href]="cvUrl()"
+            target="_blank"
+            rel="noopener noreferrer"
+            icon="pi pi-file-pdf"
+            styleClass="p-button-text p-button-secondary"
+          ></a>
         </div>
-    </section>
+      }
+
+      <p class="copyright-text">
+        Designed &amp; Built by Janani Thavaraja. | &copy; 2026
+      </p>
+    </div>
+  </section>
+
 </div>
